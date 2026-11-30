@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulaciones | Visor La Asunta</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-light">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container-fluid px-4 px-md-5">
+      <a class="navbar-brand text-white fw-bold fs-4" href="index.html">VISOR - LA ASUNTA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navPrincipal">
+        <ul class="navbar-nav gap-2 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link text-white fw-semibold" href="index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold" href="mapas.html">MAPAS</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold active" href="simulaciones.html">SIMULACIONES</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold" href="visor3d.html">VISOR 3D</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold" href="fuentes.html">FUENTES</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO -->
+  <header class="bg-primary text-white py-4 text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-1">Simulaciones Temporales</h1>
+      <p class="mb-0">Evolución mensual de las variables del municipio durante el año 2025.</p>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE LAS SIMULACIONES -->
+  <main class="container my-5">
+    
+    <!-- SIMULACIÓN 1: NDVI CON ZOOMS -->
+    <div class="container mb-5">
+      <div class="row g-3">
+        
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="col-lg-3 d-none d-lg-flex flex-column justify-content-center gap-3">
+          <div class="zoom-box zoom-1">
+            <img id="zoom-img-1" src="img/ndvi_asunta/ndvi_00.jpg" alt="Zoom 1">
+            <span class="zoom-label">Zona Norte</span>
+          </div>
+          <div class="zoom-box zoom-2">
+            <img id="zoom-img-2" src="img/ndvi_asunta/ndvi_00.jpg" alt="Zoom 2">
+            <span class="zoom-label">Casco Urbano</span>
+          </div>
+        </div>
+
+        <!-- CENTRO (Simulación Principal) -->
+        <div class="col-lg-6 col-md-10 mx-auto">
+          <div class="card border-0 shadow-sm p-4 text-center">
+            <h4 class="fw-bold mb-1">Índice de Vegetación (NDVI)</h4>
+            <p class="text-muted small mb-4">Evolución mensual de La Asunta</p>
+            <div id="sim-ndvi" class="simulador mx-auto w-100"></div>
+            <p class="text-muted small mt-3 mb-0">
+              <i class="bi bi-info-circle"></i> Haz clic en el mapa principal para ampliarlo.
+            </p>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="col-lg-3 d-none d-lg-flex flex-column justify-content-center gap-3">
+          <div class="zoom-box zoom-3">
+            <img id="zoom-img-3" src="img/ndvi_asunta/ndvi_00.jpg" alt="Zoom 3">
+            <span class="zoom-label">Río Principal</span>
+          </div>
+          <div class="zoom-box zoom-4">
+            <img id="zoom-img-4" src="img/ndvi_asunta/ndvi_00.jpg" alt="Zoom 4">
+            <span class="zoom-label">Zona Sur</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIMULACIÓN 2: PRECIPITACIÓN -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-sm p-4">
+          <h4 class="fw-bold text-center mb-1">Precipitación Mensual</h4>
+          <p class="text-muted small text-center mb-4">Comportamiento de las lluvias a lo largo del año.</p>
+          <div id="sim-precip" class="simulador mx-auto w-100"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIMULACIÓN 3: TEMPERATURA -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-sm p-4">
+          <h4 class="fw-bold text-center mb-1">Temperatura Media</h4>
+          <p class="text-muted small text-center mb-4">Variación térmica durante los 12 meses del año.</p>
+          <div id="sim-temp" class="simulador mx-auto w-100"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container small">
+      <p class="mb-0">© 2026 Visor La Asunta · Proyecto de Desarrollo Web</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- NUESTRO SCRIPT -->
+  <script src="js/scripts.js"></script>
+  
+  <!-- CONFIGURACIÓN DE LAS 3 SIMULACIONES -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const etiquetas = ['Imagen Base', 'Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                         'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+      
+      const pad = n => String(n).padStart(2, '0');
+
+      // --- 1. CONFIGURACIÓN NDVI (de 00 a 12) CON ACTUALIZACIÓN DE ZOOMS ---
+      const framesNDVI = [];
+      for (let i = 0; i <= 12; i++) {
+        framesNDVI.push(`img/ndvi_asunta/ndvi_${pad(i)}.jpg`);
+      }
+      
+      new Simulador({
+        contenedor: document.getElementById('sim-ndvi'),
+        frames: framesNDVI,
+        etiquetas: etiquetas,
+        intervalo: 1000,
+        // Esta función actualiza las 4 imágenes laterales
+        alCambiarFrame: function(rutaImagen) {
+          document.getElementById('zoom-img-1').src = rutaImagen;
+          document.getElementById('zoom-img-2').src = rutaImagen;
+          document.getElementById('zoom-img-3').src = rutaImagen;
+          document.getElementById('zoom-img-4').src = rutaImagen;
+        }
+      });
+
+      // --- 2. CONFIGURACIÓN PRECIPITACIÓN ---
+      const framesPrecip = [];
+      for (let i = 1; i <= 12; i++) {
+        framesPrecip.push(`img/precipitacion/precipitacion_${pad(i)}.jpg`);
+      }
+      new Simulador({
+        contenedor: document.getElementById('sim-precip'),
+        frames: framesPrecip,
+        etiquetas: etiquetas.slice(1),
+        intervalo: 1000
+      });
+
+      // --- 3. CONFIGURACIÓN TEMPERATURA ---
+      const framesTemp = [];
+      for (let i = 1; i <= 12; i++) {
+        framesTemp.push(`img/temperatura/temperatura${pad(i)}.jpg`);
+      }
+      new Simulador({
+        contenedor: document.getElementById('sim-temp'),
+        frames: framesTemp,
+        etiquetas: etiquetas.slice(1),
+        intervalo: 1000
+      });
+
+    });
+  </script>
+</body>
+</html>
